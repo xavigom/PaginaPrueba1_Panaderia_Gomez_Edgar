@@ -1,18 +1,19 @@
-/* Variables de colores elegantes y tipografía */
+/* Paleta de colores Vintage (Papel antiguo, tinta sepia, terracota y latón envejecido) */
 :root {
-    --color-primario: #3E2723;      /* Marrón espresso profundo */
-    --color-secundario: #C59B6D;    /* Dorado trigo / caramelo suave */
-    --color-fondo: #FAF7F2;         /* Blanco hueso / crema muy claro */
-    --color-fondo-alt: #F2EBE1;     /* Arena cálido para contraste */
-    --color-texto: #2C221E;         /* Carbón cálido para lectura cómoda */
-    --color-texto-suave: #6D5D56;   /* Gris topo */
-    --color-blanco: #FFFFFF;
+    --color-tinta: #2B1D14;          /* Marrón tinta oscura */
+    --color-laton: #A67B46;          /* Dorado viejo / latón */
+    --color-terracota: #8C4A32;      /* Rojo ladrillo apagado */
+    --color-papel: #F4ECD8;          /* Papel pergamino claro */
+    --color-papel-oscuro: #E8DEC3;   /* Papel envejecido para contraste */
+    --color-texto: #3A2A20;          /* Sepia oscuro */
+    --color-texto-suave: #695649;    /* Sepia medio */
+    --color-crema: #FAF6EC;          /* Blanco antiguo */
 
     --fuente-titulos: 'Playfair Display', Georgia, serif;
-    --fuente-cuerpo: 'Lato', sans-serif;
+    --fuente-cuerpo: 'Lora', Georgia, serif;
+    --fuente-maquina: 'Courier Prime', monospace;
 }
 
-/* Reseteo básico */
 * {
     margin: 0;
     padding: 0;
@@ -25,14 +26,17 @@ html {
 
 body {
     font-family: var(--fuente-cuerpo);
-    background-color: var(--color-fondo);
+    background-color: var(--color-papel);
     color: var(--color-texto);
-    line-height: 1.6;
+    line-height: 1.7;
+    /* Textura sutil de grano de papel */
+    background-image: radial-gradient(rgba(166, 123, 70, 0.12) 1px, transparent 0);
+    background-size: 24px 24px;
 }
 
 .container {
     width: 90%;
-    max-width: 1140px;
+    max-width: 1100px;
     margin: 0 auto;
 }
 
@@ -40,35 +44,36 @@ body {
     padding: 5rem 0;
 }
 
-.bg-crema {
-    background-color: var(--color-fondo-alt);
+.bg-papel {
+    background-color: var(--color-papel-oscuro);
+    border-top: 3px double var(--color-laton);
+    border-bottom: 3px double var(--color-laton);
 }
 
-/* Tipografía general */
 h1, h2, h3, h4 {
     font-family: var(--fuente-titulos);
-    color: var(--color-primario);
-    font-weight: 700;
+    color: var(--color-tinta);
 }
 
 .etiqueta {
     display: inline-block;
+    font-family: var(--fuente-maquina);
     text-transform: uppercase;
-    letter-spacing: 2px;
-    font-size: 0.8rem;
-    font-weight: 700;
-    color: var(--color-secundario);
+    letter-spacing: 2.5px;
+    font-size: 0.85rem;
+    color: var(--color-terracota);
     margin-bottom: 0.5rem;
 }
 
-/* Barra de Navegación */
+/* Barra de Navegación estilo cartel clásico */
 .navbar {
-    background-color: var(--color-blanco);
-    padding: 1.2rem 0;
+    background-color: var(--color-crema);
+    padding: 1rem 0;
     position: sticky;
     top: 0;
     z-index: 100;
-    box-shadow: 0 2px 15px rgba(62, 39, 35, 0.06);
+    border-bottom: 4px double var(--color-laton);
+    box-shadow: 0 4px 12px rgba(43, 29, 20, 0.08);
 }
 
 .nav-content {
@@ -79,16 +84,17 @@ h1, h2, h3, h4 {
 
 .logo {
     font-family: var(--fuente-titulos);
-    font-size: 1.6rem;
+    font-size: 1.8rem;
     text-decoration: none;
-    color: var(--color-primario);
-    font-weight: 700;
+    color: var(--color-tinta);
+    font-weight: 900;
+    letter-spacing: 0.5px;
 }
 
 .logo span {
     font-style: italic;
     font-weight: 400;
-    color: var(--color-secundario);
+    color: var(--color-terracota);
 }
 
 .nav-links {
@@ -99,81 +105,91 @@ h1, h2, h3, h4 {
 
 .nav-links a {
     text-decoration: none;
-    color: var(--color-texto);
-    font-weight: 400;
+    color: var(--color-tinta);
+    font-family: var(--fuente-maquina);
     font-size: 0.95rem;
+    text-transform: uppercase;
+    letter-spacing: 1px;
     transition: color 0.3s ease;
 }
 
 .nav-links a:hover {
-    color: var(--color-secundario);
+    color: var(--color-terracota);
+    text-decoration: underline;
 }
 
-/* Sección Hero */
+/* Sección Hero con filtro sepia */
 .hero {
     position: relative;
-    height: 80vh;
+    height: 78vh;
     min-height: 500px;
     background: url('https://unsplash.com') center/cover no-repeat;
     display: flex;
     align-items: center;
     text-align: center;
-    color: var(--color-blanco);
+    color: var(--color-crema);
+    border-bottom: 4px double var(--color-laton);
 }
 
 .hero-overlay {
     position: absolute;
     inset: 0;
-    background: linear-gradient(rgba(35, 21, 18, 0.65), rgba(35, 21, 18, 0.75));
+    background: rgba(34, 21, 14, 0.72);
 }
 
 .hero-content {
     position: relative;
     z-index: 1;
-    max-width: 750px;
+    max-width: 760px;
+    padding: 2.5rem;
+    border: 1px solid rgba(244, 236, 216, 0.35);
+    outline: 1px solid rgba(244, 236, 216, 0.35);
+    outline-offset: -8px;
 }
 
-.hero .subtitulo {
+.vintage-badge {
+    font-family: var(--fuente-maquina);
     text-transform: uppercase;
     letter-spacing: 3px;
-    font-size: 0.85rem;
-    color: var(--color-secundario);
-    display: block;
+    font-size: 0.9rem;
+    color: #DFC39D;
     margin-bottom: 1rem;
 }
 
 .hero h1 {
-    color: var(--color-blanco);
-    font-size: 3.2rem;
+    color: var(--color-crema);
+    font-size: 3rem;
     line-height: 1.2;
     margin-bottom: 1.2rem;
+    text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5);
 }
 
 .hero p {
     font-size: 1.15rem;
     color: #EAE0D5;
     margin-bottom: 2rem;
-    font-weight: 300;
+    font-style: italic;
 }
 
 .btn-principal {
     display: inline-block;
-    background-color: var(--color-secundario);
-    color: var(--color-blanco);
-    padding: 0.9rem 2.2rem;
+    background-color: var(--color-terracota);
+    color: var(--color-crema);
+    padding: 0.85rem 2.2rem;
     text-decoration: none;
-    border-radius: 4px;
-    font-weight: 700;
-    letter-spacing: 0.5px;
-    transition: background-color 0.3s ease, transform 0.2s ease;
+    font-family: var(--fuente-maquina);
+    text-transform: uppercase;
+    letter-spacing: 1.5px;
+    border: 2px solid #DFC39D;
+    transition: all 0.3s ease;
 }
 
 .btn-principal:hover {
-    background-color: #B08556;
-    transform: translateY(-2px);
+    background-color: var(--color-tinta);
+    color: #DFC39D;
 }
 
-/* Sección Nosotros */
+/* Sección Nosotros con marco de fotografía antigua */
 .about-grid {
     display: grid;
     grid-template-columns: 1fr 1fr;
@@ -188,22 +204,30 @@ h1, h2, h3, h4 {
 }
 
 .about-text p {
-    color: var(--color-texto-suave);
+    color: var(--color-texto);
     margin-bottom: 1rem;
 }
 
 .firma {
     font-family: var(--fuente-titulos);
     font-style: italic;
-    font-size: 1.3rem;
-    color: var(--color-primario);
+    font-size: 1.35rem;
+    color: var(--color-terracota);
     margin-top: 1.5rem;
+}
+
+.about-image {
+    background-color: var(--color-crema);
+    padding: 14px;
+    border: 1px solid var(--color-laton);
+    box-shadow: 6px 6px 0px rgba(166, 123, 70, 0.35);
+    transform: rotate(-1.5deg);
 }
 
 .about-image img {
     width: 100%;
-    border-radius: 8px;
-    box-shadow: 0 15px 30px rgba(62, 39, 35, 0.12);
+    display: block;
+    filter: sepia(25%) contrast(95%);
 }
 
 /* Sección Especialidades */
@@ -214,12 +238,14 @@ h1, h2, h3, h4 {
 }
 
 .section-header h2 {
-    font-size: 2.3rem;
-    margin-bottom: 0.8rem;
+    font-size: 2.4rem;
 }
 
-.section-header p {
-    color: var(--color-texto-suave);
+.separador-vintage {
+    color: var(--color-laton);
+    margin: 0.5rem 0;
+    letter-spacing: 6px;
+    font-size: 0.9rem;
 }
 
 .cards-grid {
@@ -229,25 +255,27 @@ h1, h2, h3, h4 {
 }
 
 .card {
-    background-color: var(--color-blanco);
-    border-radius: 8px;
-    overflow: hidden;
-    box-shadow: 0 8px 20px rgba(62, 39, 35, 0.05);
+    background-color: var(--color-crema);
+    border: 1px solid var(--color-laton);
+    padding: 12px;
+    box-shadow: 5px 5px 0px rgba(43, 29, 20, 0.12);
     transition: transform 0.3s ease;
 }
 
 .card:hover {
-    transform: translateY(-6px);
+    transform: translateY(-5px);
 }
 
 .card img {
     width: 100%;
-    height: 230px;
+    height: 220px;
     object-fit: cover;
+    filter: sepia(20%);
+    border: 1px solid rgba(166, 123, 70, 0.4);
 }
 
 .card-body {
-    padding: 1.8rem;
+    padding: 1.2rem 0.5rem 0.5rem 0.5rem;
 }
 
 .card-header {
@@ -255,8 +283,8 @@ h1, h2, h3, h4 {
     justify-content: space-between;
     align-items: baseline;
     margin-bottom: 0.8rem;
-    border-bottom: 1px solid var(--color-fondo-alt);
-    padding-bottom: 0.6rem;
+    border-bottom: 1px dashed var(--color-laton);
+    padding-bottom: 0.5rem;
 }
 
 .card-header h3 {
@@ -264,8 +292,9 @@ h1, h2, h3, h4 {
 }
 
 .precio {
+    font-family: var(--fuente-maquina);
     font-weight: 700;
-    color: var(--color-secundario);
+    color: var(--color-terracota);
     font-size: 1.15rem;
 }
 
@@ -274,11 +303,67 @@ h1, h2, h3, h4 {
     font-size: 0.95rem;
 }
 
+/* Estilos para los nuevos DIVS (Pan Enrrolado y Pan de Queso con Cebolla) */
+.panes-diarios-contenedor {
+    margin-top: 3.5rem;
+    background-color: var(--color-crema);
+    border: 4px double var(--color-laton);
+    padding: 2.5rem;
+    box-shadow: 6px 6px 0px rgba(43, 29, 20, 0.12);
+}
+
+.titulo-panes-diarios {
+    text-align: center;
+    font-size: 1.6rem;
+    margin-bottom: 1.8rem;
+    color: var(--color-tinta);
+    text-transform: uppercase;
+    letter-spacing: 1.5px;
+}
+
+.lista-divs-panes {
+    display: flex;
+    flex-direction: column;
+    gap: 1.2rem;
+    max-width: 750px;
+    margin: 0 auto;
+}
+
+.item-pan-div {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    font-family: var(--fuente-maquina);
+    font-size: 1.15rem;
+    padding: 0.6rem 0.8rem;
+    background-color: rgba(244, 236, 216, 0.5);
+    border-left: 3px solid var(--color-terracota);
+}
+
+.pan-nombre {
+    font-weight: 700;
+    color: var(--color-tinta);
+    letter-spacing: 0.5px;
+}
+
+.pan-linea-punteada {
+    flex-grow: 1;
+    border-bottom: 2px dotted var(--color-laton);
+    margin: 0 12px;
+}
+
+.pan-precio {
+    font-weight: 700;
+    color: var(--color-terracota);
+    font-size: 1.2rem;
+}
+
 /* Footer */
 .footer {
-    background-color: var(--color-primario);
-    color: #EAE0D5;
+    background-color: var(--color-tinta);
+    color: var(--color-papel);
     padding-top: 4rem;
+    border-top: 4px double var(--color-laton);
 }
 
 .footer-grid {
@@ -286,55 +371,64 @@ h1, h2, h3, h4 {
     grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
     gap: 2.5rem;
     padding-bottom: 3rem;
-    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+    border-bottom: 1px dashed rgba(223, 195, 157, 0.3);
 }
 
 .footer h3 {
-    color: var(--color-blanco);
-    font-size: 1.5rem;
+    color: var(--color-crema);
+    font-size: 1.6rem;
     margin-bottom: 1rem;
 }
 
 .footer h3 span {
-    color: var(--color-secundario);
+    color: #DFC39D;
     font-style: italic;
     font-weight: 400;
 }
 
 .footer h4 {
-    color: var(--color-secundario);
-    font-size: 1.1rem;
+    color: #DFC39D;
+    font-family: var(--fuente-maquina);
+    font-size: 1rem;
     margin-bottom: 1rem;
-    font-family: var(--fuente-cuerpo);
     text-transform: uppercase;
-    letter-spacing: 1px;
+    letter-spacing: 1.5px;
 }
 
 .footer p {
     font-size: 0.95rem;
     margin-bottom: 0.5rem;
-    color: #D7CCC8;
+    color: #D7C8B6;
 }
 
 .footer-bottom {
     text-align: center;
     padding: 1.5rem 0;
+    font-family: var(--fuente-maquina);
     font-size: 0.85rem;
-    color: #A1887F;
+    color: #A69482;
 }
 
-/* Diseño Responsivo para celulares */
+/* Diseño Responsivo */
 @media (max-width: 768px) {
     .nav-links {
-        display: none; /* Oculta menú en móvil para mantener limpieza */
+        display: none;
     }
 
     .hero h1 {
-        font-size: 2.2rem;
+        font-size: 2.1rem;
     }
 
     .about-grid {
         grid-template-columns: 1fr;
-        gap: 2rem;
+        gap: 2.5rem;
+    }
+
+    .about-image {
+        transform: rotate(0deg);
+    }
+
+    .item-pan-div {
+        font-size: 1rem;
     }
 }
